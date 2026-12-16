@@ -1,36 +1,13 @@
 <template>
 	<div class="site-shell">
-		<div class="mb-10 w-full">
-			<div class="mb-6 w-full">
-				<SkeletonImage
-					:src="partnersCover"
-					alt="Partners cover"
-					class="w-full overflow-hidden rounded-2xl h-54 lg:h-80 select-none"
-					image-class="block h-full w-full object-cover transition-opacity duration-200"
-				/>
-			</div>
-			<div class="mx-auto flex w-full flex-col gap-2">
-				<div
-					class="text-4xl font-arkpixel tracking-wider text-slate-950 dark:text-slate-50 leading-tight"
-				>
-					<div class="block text-center max-w-3xl mx-auto">
-						{{ t('content.partners.hero.line1') }}
-					</div>
-					<div class="block text-center max-w-3xl mx-auto">
-						{{ t('content.partners.hero.line2') }}
-						<span
-							class="partner-heart inline-block align-baseline text-xs text-rose-500 -ml-4 select-none"
-							aria-hidden="true"
-						>
-							♥
-						</span>
-					</div>
-				</div>
-				<div class="text-center text-slate-500 dark:text-slate-400">
-					{{ t('content.partners.hero.subtitle') }}
-				</div>
-			</div>
-		</div>
+		<header class="mb-10 flex flex-col gap-3">
+			<h1 class="text-3xl text-slate-950 dark:text-white">
+				{{ t('routes.partners') }}
+			</h1>
+			<p class="max-w-3xl text-sm leading-6 text-slate-500 dark:text-slate-400">
+				{{ t('content.partners.hero.subtitle') }}
+			</p>
+		</header>
 
 		<div class="grid gap-12">
 			<section class="flex flex-col gap-2">
@@ -118,7 +95,6 @@
 </template>
 
 <script setup lang="ts">
-import partnersCover from '~/assets/resources/pages/partners_cover.webp'
 import type {
 	PartnerKind,
 	PartnerSummary,
@@ -193,26 +169,3 @@ const handlePartnerUpdated = (updated: PartnerSummary): void => {
 	}
 }
 </script>
-
-<style scoped>
-.partner-heart {
-	animation: partner-heartbeat 1.15s ease-in-out infinite;
-	transform-origin: center;
-}
-
-@keyframes partner-heartbeat {
-	0%,
-	100% {
-		transform: scale(1);
-	}
-	30% {
-		transform: scale(1.25);
-	}
-	50% {
-		transform: scale(0.95);
-	}
-	70% {
-		transform: scale(1.15);
-	}
-}
-</style>

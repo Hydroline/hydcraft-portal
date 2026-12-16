@@ -1,35 +1,6 @@
 <template>
 	<div class="site-shell">
 		<div class="grid gap-12">
-			<div
-				class="relative min-h-64 overflow-hidden rounded-2xl sm:min-h-54 lg:min-h-48"
-			>
-				<SkeletonImage
-					:src="linksBannerImage"
-					alt=""
-					class="absolute inset-0 w-full"
-					image-class="block h-64 w-full object-cover transition-opacity duration-200 sm:h-54 lg:h-48"
-				/>
-				<div
-					class="absolute inset-0 z-10 flex min-h-64 flex-col justify-between px-6 py-6 text-white sm:min-h-54 lg:min-h-48 lg:flex-row lg:items-center lg:gap-5 lg:px-8"
-				>
-					<p
-						class="max-w-2xl font-arkpixel mt-8 mb-10 lg:mt-0 lg:mb-0 text-center lg:text-left font-medium text-3xl lg:text-4xl leading-tight [text-shadow:0_1px_2px_rgba(15,23,42,0.42)]"
-					>
-						{{ t('content.links.banner.title') }}
-					</p>
-					<UButton
-						type="button"
-						color="primary"
-						class="w-fit mx-auto lg:mx-0"
-						icon="i-lucide-arrow-right"
-						@click="handleApplyClick"
-					>
-						{{ t('content.links.banner.action') }}
-					</UButton>
-				</div>
-			</div>
-
 			<section class="flex flex-col gap-2">
 				<h2 class="mx-1 text-2xl text-slate-950 dark:text-white">
 					{{ t('content.links.sections.business') }}
@@ -95,6 +66,18 @@
 					{{ t('content.links.empty.organization') }}
 				</div>
 			</section>
+			<div
+				class="flex justify-center border-t border-slate-200 pt-8 dark:border-slate-800"
+			>
+				<UButton
+					type="button"
+					color="primary"
+					icon="i-lucide-arrow-right"
+					@click="handleApplyClick"
+				>
+					{{ t('content.links.banner.action') }}
+				</UButton>
+			</div>
 		</div>
 
 		<FriendLinkApplicationModal
@@ -105,7 +88,6 @@
 </template>
 
 <script setup lang="ts">
-import linksBannerImage from '~/assets/resources/pages/links_banner.webp'
 import { getPortalRedirectQuery } from '~/utils/auth/redirect'
 import type { FriendLinksPublicResponse } from '~/utils/links/friend-links'
 

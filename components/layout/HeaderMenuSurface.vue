@@ -88,13 +88,7 @@ const measure = () => {
 	for (const item of root.querySelectorAll<HTMLElement>(
 		'[data-header-menu-link]',
 	)) {
-		const height = Math.max(
-			0,
-			Math.min(
-				item.offsetHeight - 8,
-				item.dataset.headerMenuCompact === 'true' ? 24 : Infinity,
-			),
-		)
+		const height = Math.max(0, Math.min(item.offsetHeight - 8, 24))
 		geometry.set(item, {
 			x: item.offsetLeft + 1,
 			y: item.offsetTop + (item.offsetHeight - height) / 2,
@@ -291,20 +285,16 @@ onBeforeUnmount(() => {
 	:deep([data-header-menu-selected='true']::before) {
 	content: '';
 	position: absolute;
-	inset: 4px 1px;
+	top: 50%;
+	left: 1px;
+	right: 1px;
+	height: 24px;
+	transform: translateY(-50%);
 	z-index: -1;
 	border-radius: var(--radius-xl);
 	background: color-mix(in srgb, var(--color-sky-300) 28%, transparent);
 }
-.header-menu-surface:not([data-highlight-ready='true'])
-	:deep(
-		[data-header-menu-selected='true'][data-header-menu-compact='true']::before
-	) {
-	top: 50%;
-	bottom: auto;
-	height: 24px;
-	transform: translateY(-50%);
-}
+
 .dark
 	.header-menu-surface:not([data-highlight-ready='true'])
 	:deep([data-header-menu-selected='true']::before) {
