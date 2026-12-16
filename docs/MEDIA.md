@@ -52,7 +52,7 @@ git lfs fsck --objects HEAD
 
 LFS 跟随 Git remote 使用 GitHub / CNB 自带的 LFS 存储，使用对应平台的 Git 认证，不需要在本地 `.env` 增加 LFS 服务地址、桶名或 COS 密钥，也不需要自行部署 LFS 服务。当前仓库不设置自定义 `.lfsconfig`，GitHub 和 CNB 分别保存自己的 LFS 对象副本。
 
-- GitHub Actions 使用现有仓库变量 `CNB_REPOSITORY_SLUG` 和 Secret `CNB_TOKEN` 同步到 CNB。Deploy 工作流触发 CNB 构建时还使用现有的 `CNB_API_TOKEN`。
+- GitHub Actions 使用现有仓库变量 `CNB_REPOSITORY_SLUG` 和 Secret `CNB_TOKEN` 同步代码并触发 CNB 构建。填写具有代码读写和触发构建权限的原始令牌。
 - CNB 在 checkout 时使用平台提供的仓库读取认证取得自己的 LFS 对象，现有部署配置继续通过密钥仓库导入。
 - COS 上传在 CNB 执行，沿用现有密钥文件 `HydCraft/hydcraft-secrets` 的 `hydcraft-portal-deploy.yml`，不另建媒体密钥文件，不将真实凭据写入公开仓库。示例见 `.cnb/examples/hydcraft-portal-deploy.example.yml`。
 - `COS_MEDIA_SECRET_ID`、`COS_MEDIA_SECRET_KEY`、`COS_MEDIA_REGION`、`COS_MEDIA_BUCKET`、`COS_MEDIA_PREFIX` 只供媒体上传脚本使用，不复用用户附件的 `NUXT_COS_ATTACHMENTS_BUCKET` 等配置。GitHub Actions 不需要保存 COS 凭据，使用原有 CNB Token 发起任务即可。
