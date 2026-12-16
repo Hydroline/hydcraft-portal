@@ -16,8 +16,6 @@ BACKEND_DEPLOY_SSH_PRIVATE_KEY: |-
   -----BEGIN OPENSSH PRIVATE KEY-----
   <paste-the-complete-private-key-here>
   -----END OPENSSH PRIVATE KEY-----
-BACKEND_PM2_APP_NAME: hydcraft-portal
-BACKEND_REMOTE_DEPLOY_PATH: /www/wwwroot/hydcraft-portal
 
 # Static page media only, separate from Nuxt runtime user attachments.
 COS_MEDIA_SECRET_ID: <cos-secret-id>
@@ -26,3 +24,5 @@ COS_MEDIA_REGION: ap-shanghai
 COS_MEDIA_BUCKET: <media-bucket-with-appid>
 COS_MEDIA_PREFIX: portal
 NUXT_PUBLIC_SITE_MEDIA_BASE_URL: https://img.hydcraft.cn/portal
+
+# /opt/deploy manages the registered project path and runtime on the host.

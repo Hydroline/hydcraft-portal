@@ -77,7 +77,10 @@ pnpm data:production-init
 
 The deployment workflow packages the built Nitro application, applies Prisma
 migrations on the remote host, optionally runs production initialization, and
-restarts PM2 with the updated runtime environment.
+starts a candidate PM2 process on the inactive port. The host release
+tool in `/opt/deploy` checks the homepage and database, switches `current`,
+then drains the previous process. Keep migrations backward compatible.
+The database and `shared/.env` persist across releases.
 
 ## Portal Bridge
 
