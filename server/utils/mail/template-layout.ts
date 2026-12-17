@@ -40,8 +40,8 @@ const readAssetAsDataUri = (relativePath: string, mimeType: string): string => {
 }
 
 const logoDataUri = readAssetAsDataUri(
-	'assets/resources/brands/logo_HydCraft.png',
-	'image/png',
+	'assets/resources/brands/logo_HydCraft.svg',
+	'image/svg+xml',
 )
 
 const mailFontStyles = `<style>

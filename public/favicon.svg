@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32" shape-rendering="crispEdges">
+<title>HydCraft</title>
+<path fill="#000000" d="M0 0H7V13H15V0H22V32H15V19H7V32H0Z"/>
+<path fill="#d32f2f" d="M1 1H6V14H11V18H6V31H1Z"/>
+<path fill="#03a9f4" d="M16 1H21V31H16V18H11V14H16Z"/>
+<path fill="#4caf50" d="M22 17H32V26H25V29H32V32H22V23H29V20H22Z"/>
+</svg>

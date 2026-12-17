@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useThemeTransition } from '~/composables/useThemeTransition'
-import hydcraftLogo from '~/assets/resources/brands/logo_HydCraft.png'
+import hydcraftLogo from '~/assets/resources/brands/logo_HydCraft.svg?url'
 import { getPortalRedirectQuery } from '~/utils/auth/redirect'
 import { normalizeHeaderMenuPath } from '~/utils/layout/header-menu'
 import { gradientChromeMaskClass } from '~/utils/layout/gradient-chrome'
