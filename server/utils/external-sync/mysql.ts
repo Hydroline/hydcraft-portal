@@ -39,7 +39,6 @@ const createReadonlyQuery =
 
 		try {
 			await connection.query('SET SESSION TRANSACTION READ ONLY')
-			await connection.query('SET SESSION tx_read_only = 1')
 
 			if (typeof sql === 'string') {
 				return await connection.query<T>(sql, values)
